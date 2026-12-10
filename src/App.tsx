@@ -21,7 +21,7 @@ export default function App() {
     const fields = [data.name, data.title, data.email, data.summary, data.experiences[0]?.role, data.education[0]?.course, data.skills]
     return Math.round(fields.filter(Boolean).length / fields.length * 100)
   }, [data])
-  const update = (key: keyof Resume, value: Resume[keyof Resume]) => setData(prev => ({ ...prev, [key]: value }))
+  const update = <K extends keyof Resume>(key: K, value: Resume[K]) => setData(prev => ({ ...prev, [key]: value }))
   const field = (label: string, value: string, onChange: (v: string) => void, placeholder = '', multiline = false) => (
     <label className="field"><span>{label}</span>{multiline ? <textarea value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} rows={4} /> : <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} />}</label>
   )
