@@ -1,60 +1,76 @@
 # Leonardo Estevão Alves — CV Builder
 
-Aplicação web gratuita para criar, editar e exportar currículos profissionais em PDF.
+Aplicação web gratuita para criação e exportação de currículos profissionais em PDF. O projeto prioriza privacidade local, previsibilidade e uma experiência simples em português brasileiro.
 
-## Recursos do MVP
-- Editor por etapas: dados pessoais, resumo, experiência, formação e competências.
-- Pré-visualização atualizada enquanto o currículo é editado.
-- Salvamento automático no armazenamento local do navegador.
-- Exportação de PDF no próprio dispositivo, sem marca d'água e sem cobrança.
-- Sugestão inicial de resumo e revisão textual básica executadas localmente.
-- Layout responsivo para desktop e dispositivos móveis.
+## Funcionalidades
 
-> **Transparência:** a assistência de escrita desta primeira versão usa regras locais. Ainda não há integração com um modelo de IA generativa. A interface não envia dados pessoais para um serviço de IA.
+- Editor dividido em etapas para dados pessoais, resumo, experiência, formação e competências.
+- Pré-visualização do currículo durante a edição.
+- Persistência automática no navegador, com recuperação segura quando os dados salvos estão inválidos.
+- Validação de campos essenciais e formato de e-mail antes da exportação.
+- Exportação de PDF no próprio dispositivo, sem marca d'água.
+- Limpeza explícita dos dados locais, com confirmação.
+- Sugestão de resumo e revisão textual local baseada em regras.
+
+> **Transparência:** a assistência de escrita atual não usa IA generativa. Nenhum currículo é enviado para um serviço de IA ou backend.
 
 ## Stack
-- React 18 + TypeScript
-- Vite
+
+- React 18 e TypeScript em modo estrito
+- Vite 6
 - jsPDF
 - Lucide React
-- CSS responsivo
+- Vitest para testes unitários
+- GitHub Actions para integração contínua
+- Cloudflare Pages para hospedagem estática
 
 ## Requisitos
+
 - Node.js 20+
 - npm
 
-## Desenvolvimento local
+## Desenvolvimento
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build de produção
+## Qualidade e build
+
 ```bash
+npm run test
 npm run build
-npm run preview
 ```
 
-O build estático é gerado na pasta `dist/`.
+Os testes cobrem normalização e persistência local, recuperação de dados inválidos e validação dos campos principais. O build de produção é gerado em `dist/`.
+
+## Arquitetura
+
+Consulte [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) para os limites atuais dos módulos, decisões técnicas e próximos passos.
 
 ## Publicação no Cloudflare Pages
-1. Importe este repositório no Cloudflare Pages.
-2. Escolha **Create a project > Connect to Git** e selecione `htmlleo/leonardo-cv-builder`.
-3. Configure o comando de build como `npm run build`.
-4. Configure o diretório de saída como `dist`.
-5. Não é necessário configurar variáveis secretas para o MVP atual.
 
-## Privacidade e dados
-O currículo fica no armazenamento local do navegador usado pela pessoa. Não há cadastro, banco de dados ou sincronização em nuvem nesta versão. Em um computador compartilhado, não salve informações pessoais. Limpar os dados do site no navegador pode apagar o currículo armazenado.
+- Framework preset: Vite
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Root directory: `/`
+- Não são necessárias variáveis secretas para a versão atual.
 
-## Arquitetura e próximos passos
-A primeira entrega prioriza um fluxo funcional, local-first e de baixo custo operacional. Próximas evoluções planejadas:
-- Modelos visuais adicionais e opções de personalização.
-- Testes unitários e testes de interface.
-- Revisão gramatical mais abrangente.
-- Integração opcional com IA generativa por backend seguro, sem expor chaves no navegador.
-- Importação/exportação estruturada e acessibilidade auditada.
-- Autenticação e sincronização em nuvem opcionais, com políticas de acesso e exclusão de dados.
+## Privacidade
+
+O currículo é armazenado no armazenamento local do navegador. Não existe conta, banco de dados remoto ou sincronização entre dispositivos nesta versão. Em computadores compartilhados, evite salvar dados pessoais. Limpar os dados do site no navegador também pode apagar o currículo.
+
+## Roadmap técnico
+
+- Componentização dos formulários e da prévia.
+- Testes de componentes e fluxos ponta a ponta.
+- Importação e exportação de backup JSON versionado.
+- Modelos visuais selecionáveis e ajustes de tipografia.
+- Auditoria de acessibilidade e compatibilidade.
+- IA opcional por backend seguro, com limites de uso e política clara de retenção.
+- Sincronização opcional somente após desenho de autenticação, autorização e exclusão de dados.
 
 ## Licença
+
 MIT. Consulte [LICENSE](./LICENSE).
