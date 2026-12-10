@@ -1,9 +1,9 @@
 const replacements: [RegExp, string][] = [
-  [ /\\b experiências profissional \\b/gi, 'experiência profissional' ],
-  [ /\\b a nível de \\b/gi, 'em' ],
-  [ /\\b através de minhas habilidades \\b/gi, 'com minhas habilidades' ],
-  [ /\\b conhecimentos em informática avançado \\b/gi, 'conhecimentos avançados em informática' ],
-  [ /\\s{2,}/g, ' ' ]
+  [ /\bexperiências profissional\b/gi, 'experiência profissional' ],
+  [ /\ba nível de\b/gi, 'em' ],
+  [ /\batravés de minhas habilidades\b/gi, 'com minhas habilidades' ],
+  [ /\bconhecimentos em informática avançado\b/gi, 'conhecimentos avançados em informática' ],
+  [ /\s{2,}/g, ' ' ]
 ]
 export function reviewText(value: string) {
   let corrected = value.trim()
