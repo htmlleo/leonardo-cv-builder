@@ -3,7 +3,7 @@ import { ArrowRight, Check, Download, FileText, Lightbulb, Plus, Sparkles, Trash
 import { emptyResume, type Resume } from './types'
 import { exportResume } from './lib/pdf'
 import { makeSuggestion, reviewText } from './lib/review'
-import { loadResume, saveResume, STORAGE_KEY } from './lib/storage'
+import { loadResume, saveResume } from './lib/storage'
 import { validateResume } from './lib/validation'
 
 type Section = 'personal' | 'summary' | 'experience' | 'education' | 'skills'
