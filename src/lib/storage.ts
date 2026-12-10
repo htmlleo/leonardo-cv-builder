@@ -1,4 +1,4 @@
-import { emptyResume, type Resume } from '../types'
+import { emptyAcademic, emptyResume, type Resume } from '../types'
 
 export const STORAGE_KEY = 'leonardo-cv-builder:v1'
 
@@ -19,7 +19,10 @@ export function normalizeResume(value: unknown): Resume {
   const projects = Array.isArray(value.projects) ? value.projects.filter(isRecord).map(item => ({
     name: asString(item.name), link: asString(item.link), description: asString(item.description)
   })) : []
+  const academicRaw = isRecord(value.academic) ? value.academic : {}
+  const academic = Object.fromEntries(Object.keys(emptyAcademic).map(key => [key, asString(academicRaw[key])])) as typeof emptyAcademic
   return {
+    academic,
     name: asString(value.name), title: asString(value.title), email: asString(value.email),
     phone: asString(value.phone), city: asString(value.city), linkedin: asString(value.linkedin),
     github: asString(value.github), portfolio: asString(value.portfolio), otherLinks: asString(value.otherLinks),
