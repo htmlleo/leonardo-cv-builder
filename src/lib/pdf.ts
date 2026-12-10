@@ -2,7 +2,6 @@ import { jsPDF } from 'jspdf'
 import type { Resume } from '../types'
 
 const PAGE_WIDTH = 210
-const PAGE_HEIGHT = 297
 const LEFT = 20
 const RIGHT = 20
 const CONTENT_WIDTH = PAGE_WIDTH - LEFT - RIGHT
