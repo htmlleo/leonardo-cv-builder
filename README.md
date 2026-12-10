@@ -4,11 +4,13 @@ Aplicação web gratuita para criação e exportação de currículos profission
 
 ## Funcionalidades
 
-- Editor dividido em etapas para dados pessoais, resumo, experiência, formação e competências.
+- Editor por etapas para contatos, links profissionais, perfil, experiência, formação, projetos, competências, cursos e informações adicionais.
+- Campos dedicados para LinkedIn, GitHub, portfólio e outros links profissionais.
+- Cadastro de múltiplas experiências, formações e projetos.
 - Pré-visualização do currículo durante a edição.
 - Persistência automática no navegador, com recuperação segura quando os dados salvos estão inválidos.
 - Validação de campos essenciais e formato de e-mail antes da exportação.
-- Exportação de PDF no próprio dispositivo, sem marca d'água.
+- Exportação de PDF A4 no próprio dispositivo, sem marca d'água, com paginação, rodapé e links profissionais.
 - Limpeza explícita dos dados locais, com confirmação.
 - Sugestão de resumo e revisão textual local baseada em regras.
 
@@ -66,7 +68,7 @@ O currículo é armazenado no armazenamento local do navegador. Não existe cont
 - Componentização dos formulários e da prévia.
 - Testes de componentes e fluxos ponta a ponta.
 - Importação e exportação de backup JSON versionado.
-- Modelos visuais selecionáveis e ajustes de tipografia.
+- Modelos visuais selecionáveis, ajustes de tipografia e prévia ampliada.
 - Auditoria de acessibilidade e compatibilidade.
 - IA opcional por backend seguro, com limites de uso e política clara de retenção.
 - Sincronização opcional somente após desenho de autenticação, autorização e exclusão de dados.
