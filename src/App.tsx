@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, Check, Download, FileText, Lightbulb, Plus, Sparkles, Trash2, WandSparkles } from 'lucide-react'
 import { emptyResume, type Resume } from './types'
+import AcademicEditor from './AcademicEditor'
 import { exportResume } from './lib/pdf'
 import { makeSuggestion, reviewText } from './lib/review'
 import { loadResume, saveResume } from './lib/storage'
@@ -18,10 +19,12 @@ const sections: { id: Section; label: string; number: string }[] = [
 ]
 export default function App() {
   const [data, setData] = useState<Resume>(() => loadResume(localStorage))
+  const [mode, setMode] = useState<'choice' | 'professional' | 'academic'>('choice')
   const [active, setActive] = useState<Section>('personal')
   const [notice, setNotice] = useState('')
   useEffect(() => { saveResume(localStorage, data) }, [data])
-  const completion = useMemo(() => {
+  if (mode === 'academic') return <AcademicEditor data={data} onChange={setData} onBack={() => setMode('choice')} />
+  if (mode === 'choice') return <div className="app-shell"><header className="topbar"><a className="brand" href="#"><span className="brand-mark"><FileText size={20}/></span><span>LEONARDO <b>CV BUILDER</b></span></a><span className="free-pill"><Check size={14}/> 100% gratuito</span></header><main><section className="hero"><div className="eyebrow"><Sparkles size={15}/> CRIE SEU CURRÍCULO GRATUITAMENTE</div><h1>O próximo passo da sua<br/><span>trajetória começa aqui.</span></h1><p>Escolha o formato ideal para apresentar sua experiência profissional ou sua trajetória acadêmica.</p><div className="hero-meta"><span><Check size={15}/> PDF sem marca d’água</span><span><Check size={15}/> Salvamento automático local</span><span><Check size={15}/> Sem cadastro obrigatório</span></div></section><section className="choice-grid"><button className="choice-card" onClick={() => setMode('professional')}><span className="choice-icon"><FileText size={28}/></span><span className="choice-kicker">MERCADO DE TRABALHO</span><strong>Currículo profissional</strong><span>Para primeiro emprego, comércio, indústria, administrativo, tecnologia e outras áreas.</span><span className="choice-link">Criar currículo <ArrowRight size={17}/></span></button><button className="choice-card" onClick={() => setMode('academic')}><span className="choice-icon"><Lightbulb size={28}/></span><span className="choice-kicker">PESQUISA E ENSINO</span><strong>Currículo acadêmico</strong><span>Organize formação, pesquisa, publicações, projetos, eventos, orientações e produção técnica em estrutura inspirada no Lattes.</span><span className="choice-link">Criar currículo acadêmico <ArrowRight size={17}/></span></button></section></main><footer><span>© 2026 Leonardo CV Builder</span><span>Gratuito de verdade.</span></footer></div>\n  const completion = useMemo(() => {
     const fields = [data.name, data.title, data.email, data.phone, data.summary, data.experiences.some(x => x.role), data.education.some(x => x.course), data.skills, data.languages]
     return Math.round(fields.filter(Boolean).length / fields.length * 100)
   }, [data])
@@ -52,7 +55,7 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-mark"><FileText size={20}/></span><span>LEONARDO <b>CV BUILDER</b></span></a>
-      <div className="top-actions"><button className="button button-quiet" onClick={clearResume}>Limpar</button><span className="free-pill"><Check size={14}/> 100% gratuito</span><button className="button button-primary" onClick={downloadPdf}><Download size={17}/> Baixar PDF</button></div>
+      <div className="top-actions"><button className="button button-quiet" onClick={() => setMode('choice')}>Tipos de currículo</button><button className="button button-quiet" onClick={clearResume}>Limpar</button><span className="free-pill"><Check size={14}/> 100% gratuito</span><button className="button button-primary" onClick={downloadPdf}><Download size={17}/> Baixar PDF</button></div>
     </header>
     <main>
       <section className="hero"><div className="eyebrow"><Sparkles size={15}/> CONSTRUA SUA APRESENTAÇÃO PROFISSIONAL</div><h1>Seu trabalho merece<br/><span>uma boa apresentação.</span></h1><p>Organize sua trajetória, destaque seus projetos e compartilhe seus links profissionais. Monte seu currículo e exporte em PDF sem pagar nada.</p><div className="hero-meta"><span><Check size={15}/> PDF sem marca d’água</span><span><Check size={15}/> Salvamento automático local</span><span><Check size={15}/> Sem cadastro obrigatório</span></div></section>
