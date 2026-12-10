@@ -1,10 +1,13 @@
 # Leonardo Estevão Alves — CV Builder
 
-Aplicação web gratuita para criação e exportação de currículos profissionais em PDF. O projeto prioriza privacidade local, previsibilidade e uma experiência simples em português brasileiro.
+Aplicação web gratuita para criação e exportação de currículos profissionais e acadêmicos em PDF. O projeto prioriza privacidade local, previsibilidade e uma experiência simples em português brasileiro.
 
 ## Funcionalidades
 
+- Escolha entre currículo profissional tradicional e currículo acadêmico independente inspirado na estrutura do Currículo Lattes.
 - Editor por etapas para contatos, links profissionais, perfil, experiência, formação, projetos, competências, cursos e informações adicionais.
+- Editor acadêmico com formação, atuação institucional, linhas e projetos de pesquisa, publicações, eventos, produção técnica, orientações, bancas, prêmios e idiomas.
+- Exportação separada de currículo acadêmico em PDF, com identificação clara de que não é um documento oficial do CNPq.
 - Campos dedicados para LinkedIn, GitHub, portfólio e outros links profissionais.
 - Cadastro de múltiplas experiências, formações e projetos.
 - Pré-visualização do currículo durante a edição.
